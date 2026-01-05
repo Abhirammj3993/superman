@@ -1,0 +1,8 @@
+- name: Backup Database
+  run: docker exec db mysqldump -u root -p$MYSQL_ROOT_PASSWORD wordpress > backup.sql
+
+- name: Deploy
+  run: |
+    docker-compose pull
+    docker-compose up -d
+
